@@ -1,0 +1,4 @@
+command: ["node", "server.js"]
+env:
+  - name: WAREHOUSE_ID
+    value: "a35255019e2a0a79"

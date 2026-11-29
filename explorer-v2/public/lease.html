@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease View · Continental Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#020305; --panel:#0a0f14; --raised:#10161d; --line:rgba(255,255,255,0.08); --line-soft:rgba(255,255,255,0.05); --ink:#e8eaed; --ink-dim:#c3c9cf; --muted:rgba(171,178,184,0.62); --faint:rgba(171,178,184,0.38); --ok:#3ddc97; --warn:#ffb224; --bad:#ff5147; --neutral:#526099; --signal:#ff7a29; --mono:"IBM Plex Mono",ui-monospace,monospace; --radius:12px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,sans-serif; overflow:hidden; -webkit-font-smoothing:antialiased; }
+  .topbar { min-height:48px; display:flex; align-items:center; gap:12px; padding:6px 14px; background:rgba(10,15,20,0.9); border-bottom:1px solid var(--line); flex-wrap:wrap; position:relative; z-index:10; }
+  .brand { font-weight:700; font-size:12.5px; letter-spacing:0.12em; white-space:nowrap; }
+  .brand .dot { color:var(--signal); }
+  .well-id { min-width:0; }
+  .well-name { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .well-api { font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.06em; }
+  .pill { font-size:9.5px; font-weight:700; letter-spacing:0.09em; padding:3.5px 8px; border-radius:999px; border:1px solid var(--line); white-space:nowrap; }
+  .pill.ok { color:var(--ok); border-color:rgba(61,220,151,0.4); }
+  .pill.warn { color:var(--warn); border-color:rgba(255,178,36,0.4); }
+  .pill.dim { color:var(--muted); }
+  .seg { display:flex; gap:2px; background:#10161d; border:1px solid var(--line); border-radius:999px; padding:2px; margin-left:auto; }
+  .seg button { border:0; background:transparent; color:var(--muted); font-size:11px; font-weight:600; letter-spacing:0.07em; padding:4px 11px; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .seg button.active { background:rgba(255,122,41,0.16); color:var(--signal); }
+  .seg button.soon { opacity:0.55; }
+  a.back { color:var(--muted); font-size:12px; text-decoration:none; white-space:nowrap; }
+  a.back:hover { color:var(--ink); }
+  .layout { display:grid; grid-template-columns:288px 1fr; gap:12px; padding:12px; height:calc(100vh - 49px); }
+  .rail { display:flex; flex-direction:column; gap:12px; min-height:0; overflow-y:auto; scrollbar-width:none; }
+  .rail::-webkit-scrollbar { display:none; }
+  .card { background:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0) 30%), var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; }
+  .card-label { font-size:10.5px; font-weight:600; letter-spacing:0.11em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:9px; }
+  .kv { display:flex; justify-content:space-between; gap:10px; padding:3.5px 0; border-bottom:1px solid var(--line-soft); font-size:12px; }
+  .kv:last-child { border-bottom:0; }
+  .kv .k { color:var(--muted); }
+  .kv .v { font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
+  .kv .v.mono { font-family:var(--mono); font-size:11px; }
+  .comp { border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px; cursor:pointer; background:rgba(255,255,255,0.012); }
+  .comp:hover { border-color:rgba(255,255,255,0.2); }
+  .comp.active { border-color:rgba(255,122,41,0.55); background:rgba(255,122,41,0.05); }
+  .comp-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .comp-form { font-size:12.5px; font-weight:600; }
+  .comp-date { font-family:var(--mono); font-size:10px; color:var(--muted); }
+  .comp-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px 8px; margin-top:7px; }
+  .comp-grid .ck { font-size:9px; letter-spacing:0.08em; color:var(--faint); text-transform:uppercase; }
+  .comp-grid .cv { font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .tag { font-size:9px; font-weight:700; letter-spacing:0.07em; padding:2px 6px; border-radius:4px; background:rgba(82,96,153,0.25); color:#aebadd; }
+  .tag.frac { background:rgba(255,122,41,0.16); color:var(--signal); }
+  .stage-wrap { position:relative; min-height:0; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-soft); background:#04070a; }
+  #labels { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; }
+  .callout { position:absolute; top:0; left:0; background:rgba(8,12,17,0.85); border:1px solid var(--line); border-radius:999px; color:var(--ink); font-size:9.5px; font-weight:500; letter-spacing:0.05em; padding:3px 8px 3px 4px; white-space:nowrap; display:flex; gap:6px; align-items:center; }
+  .callout .n { background:var(--signal); color:#140a02; font-family:var(--mono); font-weight:700; font-size:9px; border-radius:999px; padding:1.5px 5px; }
+  .callout.dim { font-family:var(--mono); color:var(--signal); border-color:rgba(255,122,41,0.4); }
+  .callout.plss { font-family:var(--mono); color:var(--ink-dim); }
+  .stage-state { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12.5px; z-index:4; text-align:center; padding:20px; }
+  .stage-state.error { color:var(--bad); }
+  .stage-sub { position:absolute; left:10px; bottom:10px; z-index:3; font-family:var(--mono); font-size:9.5px; letter-spacing:0.08em; color:var(--muted); background:rgba(8,12,17,0.78); border:1px solid var(--line); border-radius:8px; padding:6px 9px; max-width:min(560px, 90%); }
+  .hidden { display:none !important; }
+  @media (max-width: 900px) {
+    body { overflow-y:auto; }
+    .layout { grid-template-columns:1fr; height:auto; }
+    .stage-wrap { height:52vh; min-height:340px; order:-1; }
+    .seg { margin-left:0; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/addons/" } }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">← Field</a>
+  <div class="brand">LEASE<span class="dot">.</span></div>
+  <div class="well-id">
+    <div class="well-name" id="well-name">Loading well...</div>
+    <div class="well-api" id="well-api"></div>
+  </div>
+  <span class="pill dim" id="well-status">...</span>
+  <nav class="seg" id="modes">
+    <button data-mode="satellite" class="active">SATELLITE</button>
+    <button data-mode="blueprint">BLUEPRINT</button>
+    <button data-mode="xray">X-RAY</button>
+    <button data-mode="flow">FLOW</button>
+    <button data-mode="exploded">EXPLODED</button>
+  </nav>
+</header>
+<main class="layout">
+  <aside class="rail">
+    <div class="card">
+      <div class="card-label">Well record · OCC via lakehouse</div>
+      <div id="record"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Completion stack</div>
+      <div id="completions"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Reading this view</div>
+      <div style="font-size:11.5px; color:var(--muted); line-height:1.55" id="honesty">
+        Surface equipment is a schematic arrangement of library parts at real proportions.
+        Depths, laterals, rates, and dates are the well's actual OCC records.
+        The bore path between measured points is schematic; no directional survey exists in the public record.
+      </div>
+    </div>
+  </aside>
+  <section class="stage-wrap" id="stage">
+    <div id="labels"></div>
+    <div class="stage-state" id="stage-state">Pulling the well record...</div>
+    <div class="stage-sub" id="stage-sub"></div>
+  </section>
+</main>
+<script type="module" src="/lease.js"></script>
+</body>
+</html>

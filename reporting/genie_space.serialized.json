@@ -1,533 +1,1131 @@
 {
- "version": 2,
- "data_sources": {
-  "tables": [
-   {
-    "identifier": "oklahoma_lakehouse.gold.continental_by_county",
-    "column_configs": [
-     {
-      "column_name": "completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "county_name",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "first_year",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "last_year",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "wells",
-      "enable_format_assistance": true
-     }
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "4593848eac72991328b81cb12735b712",
+        "question": [
+          "Which county has the most Continental Resources completions?"
+        ]
+      },
+      {
+        "id": "5f99898af3aadeb1e16fc5c40dc53ba3",
+        "question": [
+          "How many wells does Continental Resources operate in Oklahoma?"
+        ]
+      },
+      {
+        "id": "683580847112e4fd4ea8482b95701406",
+        "question": [
+          "How many Continental wells are in Grady County?"
+        ]
+      },
+      {
+        "id": "c60ed2c9c2f8081352752ca92c29067a",
+        "question": [
+          "Which formation has the highest median oil IP?"
+        ]
+      },
+      {
+        "id": "d5dc1ce9cc60a68e4584b386f9db7d4a",
+        "question": [
+          "In which year did Continental Resources complete the most wells?"
+        ]
+      }
     ]
-   },
-   {
-    "identifier": "oklahoma_lakehouse.gold.continental_by_formation",
-    "column_configs": [
-     {
-      "column_name": "completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "formation_name",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "wells",
-      "enable_format_assistance": true
-     }
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "oklahoma_lakehouse.gold.continental_by_county",
+        "column_configs": [
+          {
+            "column_name": "completions",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "county_name",
+            "synonyms": [
+              "county"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "first_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "last_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "wells",
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "oklahoma_lakehouse.gold.continental_by_formation",
+        "column_configs": [
+          {
+            "column_name": "completions",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "formation_name",
+            "synonyms": [
+              "formation",
+              "play",
+              "zone"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "wells",
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "oklahoma_lakehouse.gold.continental_completions_by_year",
+        "column_configs": [
+          {
+            "column_name": "completion_year",
+            "synonyms": [
+              "year"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "completions",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "counties_active",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "frac_completions",
+            "synonyms": [
+              "frac jobs",
+              "fracked completions"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "wells_completed",
+            "synonyms": [
+              "wells"
+            ],
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "oklahoma_lakehouse.gold.continental_wells",
+        "column_configs": [
+          {
+            "column_name": "_ingested_at",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "_source_file",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "api",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "county",
+            "synonyms": [
+              "county name"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "operator",
+            "synonyms": [
+              "company"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "principal_meridian",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "range",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "section",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "surface_lat",
+            "synonyms": [
+              "latitude"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "surface_lon",
+            "synonyms": [
+              "longitude"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "township",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "well_name",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "well_num",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "well_records_url",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "well_status",
+            "synonyms": [
+              "status",
+              "well status"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "well_type",
+            "synonyms": [
+              "type",
+              "well type"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          }
+        ]
+      },
+      {
+        "identifier": "oklahoma_lakehouse.gold.ip_rates_by_formation",
+        "column_configs": [
+          {
+            "column_name": "formation_name",
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "median_gas_mcf_day",
+            "synonyms": [
+              "gas IP",
+              "gas test rate"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "median_gor",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "median_oil_bbl_day",
+            "synonyms": [
+              "oil IP",
+              "IP",
+              "initial production",
+              "oil test rate"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "median_water_bbl_day",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "p25_gas_mcf_day",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "p25_oil_bbl_day",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "p75_gas_mcf_day",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "p75_oil_bbl_day",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "tests",
+            "synonyms": [
+              "IP tests",
+              "test count"
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "wells_tested",
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "oklahoma_lakehouse.gold.top_operators_by_completions",
+        "column_configs": [
+          {
+            "column_name": "completions",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "counties_active",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "first_completion_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "frac_completions",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "last_completion_year",
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "operator_name",
+            "synonyms": [
+              "operator",
+              "company"
+            ],
+            "enable_format_assistance": true,
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "wells",
+            "enable_format_assistance": true
+          }
+        ]
+      }
     ]
-   },
-   {
-    "identifier": "oklahoma_lakehouse.gold.continental_completions_by_year",
-    "column_configs": [
-     {
-      "column_name": "completion_year",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "counties_active",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "frac_completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "wells_completed",
-      "enable_format_assistance": true
-     }
-    ]
-   },
-   {
-    "identifier": "oklahoma_lakehouse.gold.continental_wells",
-    "column_configs": [
-     {
-      "column_name": "_ingested_at",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "_source_file",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "api",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "county",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "operator",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "principal_meridian",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "range",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "section",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "surface_lat",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "surface_lon",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "township",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "well_name",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "well_num",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "well_records_url",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "well_status",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "well_type",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     }
-    ]
-   },
-   {
-    "identifier": "oklahoma_lakehouse.gold.ip_rates_by_formation",
-    "column_configs": [
-     {
-      "column_name": "formation_name",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "median_gas_mcf_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "median_gor",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "median_oil_bbl_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "median_water_bbl_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "p25_gas_mcf_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "p25_oil_bbl_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "p75_gas_mcf_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "p75_oil_bbl_day",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "tests",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "wells_tested",
-      "enable_format_assistance": true
-     }
-    ]
-   },
-   {
-    "identifier": "oklahoma_lakehouse.gold.top_operators_by_completions",
-    "column_configs": [
-     {
-      "column_name": "completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "counties_active",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "first_completion_year",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "frac_completions",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "last_completion_year",
-      "enable_format_assistance": true
-     },
-     {
-      "column_name": "operator_name",
-      "enable_format_assistance": true,
-      "enable_entity_matching": true
-     },
-     {
-      "column_name": "wells",
-      "enable_format_assistance": true
-     }
-    ]
-   }
-  ]
- },
- "instructions": {
-  "text_instructions": [
-   {
-    "id": "01f1ebcc705818849d7dad4485c78236",
-    "content": [
-     "You answer questions about Oklahoma oil and gas wells and completions from the Oklahoma Corporation Commission public data in the gold layer. Continental Resources is the featured operator. Completion counts are distinct completions unless the question asks for wells. IP means initial production test rate. Years refer to completion year. If a question cannot be answered from these tables, say so plainly. When a question asks for a single top item, year, county, operator or formation, or a single number, return only that one answer: select only the answer column and return a single row with LIMIT 1. Do not return top-10 lists or extra columns."
-    ]
-   }
-  ],
-  "example_question_sqls": [
-   {
-    "id": "01f1ebd0cf8b170bb80ede478f70dcce",
-    "question": [
-     "How many wells does Continental Resources operate in Oklahoma?"
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "01f1ebcc705818849d7dad4485c78236",
+        "content": [
+          "You answer questions about Oklahoma oil and gas wells and completions from the Oklahoma Corporation Commission public data in the gold layer. Continental Resources is the featured operator. Completion counts are distinct completions unless the question asks for wells. IP means initial production test rate. Years refer to completion year. If a question cannot be answered from these tables, say so plainly. When a question asks for a single top item, year, county, operator or formation, or a single number, return only that one answer: select only the answer column and return a single row with LIMIT 1. Do not return top-10 lists or extra columns.Instructions you must follow when providing summaries: Lead with the answer in one plain sentence, then at most two short supporting sentences. Always give units (bbl/day for oil rates, MCF/day for gas rates) and round rates to whole numbers. Wells and completions are different grains: one well can have several completions. If a question could mean either wells or completions and the wording does not settle it, ask a clarifying question instead of guessing. Formation names appear under several spellings in the source data (the Mississippian appears under many); when you use one spelling, name it. Never state a number that is not in the query result.County well counts and ranks: When a question asks how many wells are in a county, count rows in continental_wells for that county; those are the wells located there. The wells column in continental_by_county is a different measure: distinct wells with at least one completion recorded in that county. Use continental_by_county for completions by county. For rank questions, compute the rank as the number of rows with a greater value plus 1; do not use ROW_NUMBER."
+        ]
+      }
     ],
-    "sql": [
-     "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells"
-    ]
-   },
-   {
-    "id": "01f1ebd0dcee13ebbe0d2785be715765",
-    "question": [
-     "Which county has the most Continental Resources completions?"
+    "example_question_sqls": [
+      {
+        "id": "01f1ebd0cf8b170bb80ede478f70dcce",
+        "question": [
+          "How many wells does Continental Resources operate in Oklahoma?"
+        ],
+        "sql": [
+          "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells"
+        ]
+      },
+      {
+        "id": "01f1ebd0dcee13ebbe0d2785be715765",
+        "question": [
+          "Which county has the most Continental Resources completions?"
+        ],
+        "sql": [
+          "SELECT county_name FROM oklahoma_lakehouse.gold.continental_by_county ORDER BY completions DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd0f0dc17ef82fd5eb700b0bb49",
+        "question": [
+          "In which year did Continental Resources complete the most wells?"
+        ],
+        "sql": [
+          "SELECT completion_year FROM oklahoma_lakehouse.gold.continental_completions_by_year ORDER BY wells_completed DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd1031e1fe1add0dd8e5d64f777",
+        "question": [
+          "How many wells did Continental Resources complete in its best year?"
+        ],
+        "sql": [
+          "SELECT MAX(wells_completed) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
+        ]
+      },
+      {
+        "id": "01f1ebd1114d1a8a9d6410eb42c3cc34",
+        "question": [
+          "Which operator has the most completions in Oklahoma since 2010?"
+        ],
+        "sql": [
+          "SELECT operator_name FROM oklahoma_lakehouse.gold.top_operators_by_completions ORDER BY completions DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd12399134db2f06243d0cfeb43",
+        "question": [
+          "How many total completions does the top operator have since 2010?"
+        ],
+        "sql": [
+          "SELECT MAX(completions) FROM oklahoma_lakehouse.gold.top_operators_by_completions"
+        ]
+      },
+      {
+        "id": "01f1ebd131e0105c8ea517a8cc483627",
+        "question": [
+          "Which formation has the highest median oil IP test rate?"
+        ],
+        "sql": [
+          "SELECT formation_name FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE median_oil_bbl_day IS NOT NULL ORDER BY median_oil_bbl_day DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd13fd81759a31efdef8ac5efe4",
+        "question": [
+          "What is the median oil IP test rate for the Woodford formation?"
+        ],
+        "sql": [
+          "SELECT median_oil_bbl_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd1516d1761af1868c01e860717",
+        "question": [
+          "In how many counties has Continental Resources completed wells?"
+        ],
+        "sql": [
+          "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_county"
+        ]
+      },
+      {
+        "id": "01f1ebd1613611b3bc76626398441d65",
+        "question": [
+          "What share of Continental Resources completions were frac completions in the most recent year?"
+        ],
+        "sql": [
+          "SELECT ROUND(100.0 * frac_completions / completions, 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completions > 0 ORDER BY completion_year DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd16f871774ae4008ca984333f1",
+        "question": [
+          "Which formation accounts for the most Continental Resources completions?"
+        ],
+        "sql": [
+          "SELECT formation_name FROM oklahoma_lakehouse.gold.continental_by_formation ORDER BY completions DESC LIMIT 1"
+        ]
+      },
+      {
+        "id": "01f1ebd180ac12d1af42c0eeb5c9dcc8",
+        "question": [
+          "How many formations have at least 30 IP tests statewide?"
+        ],
+        "sql": [
+          "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.ip_rates_by_formation"
+        ]
+      }
     ],
-    "sql": [
-     "SELECT county_name FROM oklahoma_lakehouse.gold.continental_by_county ORDER BY completions DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd0f0dc17ef82fd5eb700b0bb49",
-    "question": [
-     "In which year did Continental Resources complete the most wells?"
-    ],
-    "sql": [
-     "SELECT completion_year FROM oklahoma_lakehouse.gold.continental_completions_by_year ORDER BY wells_completed DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd1031e1fe1add0dd8e5d64f777",
-    "question": [
-     "How many wells did Continental Resources complete in its best year?"
-    ],
-    "sql": [
-     "SELECT MAX(wells_completed) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
-    ]
-   },
-   {
-    "id": "01f1ebd1114d1a8a9d6410eb42c3cc34",
-    "question": [
-     "Which operator has the most completions in Oklahoma since 2010?"
-    ],
-    "sql": [
-     "SELECT operator_name FROM oklahoma_lakehouse.gold.top_operators_by_completions ORDER BY completions DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd12399134db2f06243d0cfeb43",
-    "question": [
-     "How many total completions does the top operator have since 2010?"
-    ],
-    "sql": [
-     "SELECT MAX(completions) FROM oklahoma_lakehouse.gold.top_operators_by_completions"
-    ]
-   },
-   {
-    "id": "01f1ebd131e0105c8ea517a8cc483627",
-    "question": [
-     "Which formation has the highest median oil IP test rate?"
-    ],
-    "sql": [
-     "SELECT formation_name FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE median_oil_bbl_day IS NOT NULL ORDER BY median_oil_bbl_day DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd13fd81759a31efdef8ac5efe4",
-    "question": [
-     "What is the median oil IP test rate for the Woodford formation?"
-    ],
-    "sql": [
-     "SELECT median_oil_bbl_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd1516d1761af1868c01e860717",
-    "question": [
-     "In how many counties has Continental Resources completed wells?"
-    ],
-    "sql": [
-     "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_county"
-    ]
-   },
-   {
-    "id": "01f1ebd1613611b3bc76626398441d65",
-    "question": [
-     "What share of Continental Resources completions were frac completions in the most recent year?"
-    ],
-    "sql": [
-     "SELECT ROUND(100.0 * frac_completions / completions, 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completions > 0 ORDER BY completion_year DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd16f871774ae4008ca984333f1",
-    "question": [
-     "Which formation accounts for the most Continental Resources completions?"
-    ],
-    "sql": [
-     "SELECT formation_name FROM oklahoma_lakehouse.gold.continental_by_formation ORDER BY completions DESC LIMIT 1"
-    ]
-   },
-   {
-    "id": "01f1ebd180ac12d1af42c0eeb5c9dcc8",
-    "question": [
-     "How many formations have at least 30 IP tests statewide?"
-    ],
-    "sql": [
-     "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.ip_rates_by_formation"
-    ]
-   }
-  ]
- },
- "benchmarks": {
-  "questions": [
-   {
-    "id": "01f1ebcd085a1aa99fd25d9b8a4d4caf",
-    "question": [
-     "How many formations have at least 30 IP tests statewide?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.ip_rates_by_formation"
+    "sql_snippets": {
+      "filters": [
+        {
+          "id": "771ee9003bfb431876e49a7df88540c4",
+          "sql": [
+            "oklahoma_lakehouse.gold.continental_wells.well_status = 'PA'"
+          ],
+          "display_name": "Plugged and abandoned wells",
+          "instruction": [
+            "PA is the OCC status code for a plugged and abandoned well, a final state."
+          ],
+          "synonyms": [
+            "plugged",
+            "abandoned",
+            "P&A",
+            "plugged and abandoned"
+          ]
+        },
+        {
+          "id": "7b7bc28f40c4354b4a9d13d9052a065b",
+          "sql": [
+            "oklahoma_lakehouse.gold.continental_completions_by_year.completion_year >= 2010"
+          ],
+          "display_name": "Completions since 2010",
+          "instruction": [
+            "Use for questions about the modern era or totals since 2010."
+          ],
+          "synonyms": [
+            "since 2010",
+            "modern era"
+          ]
+        },
+        {
+          "id": "c7288066a4e5323422b06987af32f254",
+          "sql": [
+            "oklahoma_lakehouse.gold.continental_wells.well_status = 'AC'"
+          ],
+          "display_name": "Active wells",
+          "instruction": [
+            "AC is the OCC status code for an active well. Use when the user asks about active or producing wells."
+          ],
+          "synonyms": [
+            "active",
+            "producing",
+            "currently active",
+            "still producing"
+          ]
+        },
+        {
+          "id": "d2232258226abdfeb417a75b76be77d6",
+          "sql": [
+            "oklahoma_lakehouse.gold.ip_rates_by_formation.tests >= 30"
+          ],
+          "display_name": "Reliable IP formations",
+          "instruction": [
+            "Use when ranking formations by IP so formations with very few tests do not mislead."
+          ],
+          "synonyms": [
+            "at least 30 tests",
+            "reliable IP"
+          ]
+        }
+      ],
+      "expressions": [
+        {
+          "id": "05f1b6a0efefe5643b27514421dd9f9f",
+          "sql": [
+            "oklahoma_lakehouse.gold.continental_wells.well_status"
+          ],
+          "display_name": "Well status",
+          "instruction": [
+            "OCC status codes: AC active, PA plugged and abandoned, ND not yet drilled, SP spudded, EX expired permit, TA temporarily abandoned."
+          ],
+          "synonyms": [
+            "status",
+            "well status"
+          ]
+        },
+        {
+          "id": "266e1c28cbe1ef4d307ac5b42c67e5fa",
+          "sql": [
+            "oklahoma_lakehouse.gold.ip_rates_by_formation.median_oil_bbl_day"
+          ],
+          "display_name": "Median oil IP (bbl/day)",
+          "instruction": [
+            "Median initial production test rate for oil, in bbl/day, by formation."
+          ],
+          "synonyms": [
+            "oil IP",
+            "IP",
+            "initial production",
+            "oil test rate"
+          ]
+        },
+        {
+          "id": "54891f35343c3182bd4293105fc9e476",
+          "sql": [
+            "oklahoma_lakehouse.gold.continental_by_formation.formation_name"
+          ],
+          "display_name": "Formation",
+          "instruction": [
+            "The producing formation. Names appear under several spellings in the source data, especially the Mississippian."
+          ],
+          "synonyms": [
+            "formation",
+            "play",
+            "zone"
+          ]
+        },
+        {
+          "id": "79043987f659eea08cb4e8c2316cf9c7",
+          "sql": [
+            "oklahoma_lakehouse.gold.ip_rates_by_formation.median_gas_mcf_day"
+          ],
+          "display_name": "Median gas IP (MCF/day)",
+          "instruction": [
+            "Median initial production test rate for gas, in MCF/day, by formation."
+          ],
+          "synonyms": [
+            "gas IP",
+            "gas test rate"
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "id": "10241f3937e3048155b35c8fe6360e84",
+          "sql": [
+            "SUM(oklahoma_lakehouse.gold.continental_completions_by_year.frac_completions) / SUM(oklahoma_lakehouse.gold.continental_completions_by_year.completions)"
+          ],
+          "display_name": "Frac share",
+          "instruction": [
+            "Share of completions that were frac completions. Express as a percentage in summaries."
+          ],
+          "synonyms": [
+            "frac share",
+            "frac percentage",
+            "percent frac'd"
+          ]
+        },
+        {
+          "id": "5632abc31f0c7444a07e8b00acb97f8e",
+          "sql": [
+            "SUM(oklahoma_lakehouse.gold.continental_completions_by_year.wells_completed)"
+          ],
+          "display_name": "Wells completed",
+          "instruction": [
+            "Distinct wells completed. One well can have several completions, so this is not the same as completions."
+          ],
+          "synonyms": [
+            "wells completed",
+            "wells drilled and completed"
+          ]
+        },
+        {
+          "id": "7f45d5781d4e5310e9aa9a6275f90c5a",
+          "sql": [
+            "SUM(oklahoma_lakehouse.gold.continental_completions_by_year.completions)"
+          ],
+          "display_name": "Completions",
+          "instruction": [
+            "Total distinct completions. Use the by-year table for totals over time; for a county or formation breakdown use that table's completions column instead."
+          ],
+          "synonyms": [
+            "completions",
+            "total completions",
+            "completion count"
+          ]
+        },
+        {
+          "id": "9dab1f93708c08af1e2259cab13d8b68",
+          "sql": [
+            "SUM(oklahoma_lakehouse.gold.continental_completions_by_year.frac_completions)"
+          ],
+          "display_name": "Frac completions",
+          "instruction": [
+            "Completions that included hydraulic fracturing."
+          ],
+          "synonyms": [
+            "frac jobs",
+            "fracked completions",
+            "hydraulically fractured completions"
+          ]
+        }
       ]
-     }
+    }
+  },
+  "benchmarks": {
+    "questions": [
+      {
+        "id": "f45107d44a38c0ebaefcf6fe3f947e81",
+        "question": [
+          "How many completions does Continental have in Grady County?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT completions FROM oklahoma_lakehouse.gold.continental_by_county WHERE county_name = 'GRADY'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e896919bd988917fa7192450e2865cfb",
+        "question": [
+          "Which operator leads Oklahoma completions since 2010?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT operator_name FROM oklahoma_lakehouse.gold.top_operators_by_completions ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d73c910438a9d851b52beb0de893f8cd",
+        "question": [
+          "In Continental's best year, how many wells were completed?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT MAX(wells_completed) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c4602e502002518faff8f54c117dc840",
+        "question": [
+          "How many Continental wells are in Stephens County?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells WHERE county = 'STEPHENS'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ba83e2795cbd3e6f8115fbc6fa7b454c",
+        "question": [
+          "What is the Woodford's median oil IP?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT median_oil_bbl_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b070e229b3a2d8d6314fd35d48a33f1e",
+        "question": [
+          "What is Continental's rank among Oklahoma operators by completions since 2010?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT (SELECT COUNT(*) FROM oklahoma_lakehouse.gold.top_operators_by_completions t WHERE t.completions > c.completions) + 1 FROM oklahoma_lakehouse.gold.top_operators_by_completions c WHERE c.operator_name = 'CONTINENTAL RESOURCES INC'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aa7d48e3100e4903ab1727a8407d3945",
+        "question": [
+          "What percentage of Continental wells are still active?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(100.0 * SUM(CASE WHEN well_status = 'AC' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM oklahoma_lakehouse.gold.continental_wells"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "97169c362b9eb24057aa0adc0918c8d4",
+        "question": [
+          "How many wells does Continental have in Grady County?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells WHERE county = 'GRADY'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "8b6dfca440e5c284b3399385d7e90af8",
+        "question": [
+          "What was Continental's busiest year for completions?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT completion_year FROM oklahoma_lakehouse.gold.continental_completions_by_year ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7b9823f073ea2d2049fdf4611cd50e47",
+        "question": [
+          "How many Continental wells are currently active?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells WHERE well_status = 'AC'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "66029f558bd4c0c0fa983f65c6b19766",
+        "question": [
+          "How many formations does Continental produce from?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_formation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5efc95b92fdc85fbf9bd0361a3b8ed0a",
+        "question": [
+          "Which county has the most active Continental wells?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT county FROM oklahoma_lakehouse.gold.continental_wells WHERE well_status = 'AC' GROUP BY county ORDER BY COUNT(*) DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5bcc432b145183dc8e4dce6a2394bf65",
+        "question": [
+          "Which formation has the highest median gas IP?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT formation_name FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE median_gas_mcf_day IS NOT NULL ORDER BY median_gas_mcf_day DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "557cee0c365d4999b3b8e9c823b752b0",
+        "question": [
+          "What is Continental's top county for completions?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT county_name FROM oklahoma_lakehouse.gold.continental_by_county ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5462eac37ddd2b7eeb375af30135f783",
+        "question": [
+          "How many wells did Continental complete in 2019?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT wells_completed FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completion_year = 2019"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3f1e97442c4a9ff7ee3b0682e9c3baee",
+        "question": [
+          "How many completions did Continental record in 2019?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT completions FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completion_year = 2019"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3edc6d90ce6a392f55ed4b5d087432af",
+        "question": [
+          "What share of Continental completions have been frac'd overall?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(100.0 * SUM(frac_completions) / SUM(completions), 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "391271b32cb6d2f4b889bd31d9035a1f",
+        "question": [
+          "What was Continental's frac share in 2019?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(100.0 * frac_completions / completions, 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completion_year = 2019"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "28dd0b1233d8cfb565ac7b77b37ab046",
+        "question": [
+          "What is the median gas IP of the Woodford?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT median_gas_mcf_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1e95cd9faa70da64312508385ad84536",
+        "question": [
+          "How many Oklahoma wells does Continental Resources have?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0d4ea172438842dea0bc1726bb0aa9e7",
+        "question": [
+          "How many Continental wells have been plugged and abandoned?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells WHERE well_status = 'PA'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "07186662992e309135750e11174659d2",
+        "question": [
+          "How many counties has Continental completed wells in?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_county"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "041bc42fdc8b5525148e7d0e957340ad",
+        "question": [
+          "How many IP tests does the Woodford have?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT tests FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcd085a1aa99fd25d9b8a4d4caf",
+        "question": [
+          "How many formations have at least 30 IP tests statewide?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.ip_rates_by_formation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccfa8415afaa1e11947667e1e0",
+        "question": [
+          "Which formation accounts for the most Continental Resources completions?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT formation_name FROM oklahoma_lakehouse.gold.continental_by_formation ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccef71138f9e068b70f14c926e",
+        "question": [
+          "What share of Continental Resources completions were frac completions in the most recent year?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT ROUND(100.0 * frac_completions / completions, 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completions > 0 ORDER BY completion_year DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcce3521c4e9a3ca0180b20a224",
+        "question": [
+          "In how many counties has Continental Resources completed wells?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_county"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccd4721656b5300acbaebb5e84",
+        "question": [
+          "What is the median oil IP test rate for the Woodford formation?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT median_oil_bbl_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccc9d113b18a8a6356972d5590",
+        "question": [
+          "Which formation has the highest median oil IP test rate?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT formation_name FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE median_oil_bbl_day IS NOT NULL ORDER BY median_oil_bbl_day DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccbf931ef29580b4c288537507",
+        "question": [
+          "How many total completions does the top operator have since 2010?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT MAX(completions) FROM oklahoma_lakehouse.gold.top_operators_by_completions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebccb02418988eb5534878131962",
+        "question": [
+          "Which operator has the most completions in Oklahoma since 2010?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT operator_name FROM oklahoma_lakehouse.gold.top_operators_by_completions ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcca4fc1ed58d84c16b09985540",
+        "question": [
+          "How many wells did Continental Resources complete in its best year?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT MAX(wells_completed) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcc95991e18b40bca2532dca906",
+        "question": [
+          "In which year did Continental Resources complete the most wells?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT completion_year FROM oklahoma_lakehouse.gold.continental_completions_by_year ORDER BY wells_completed DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcc8aed11b0b8513fc4dacc724b",
+        "question": [
+          "Which county has the most Continental Resources completions?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT county_name FROM oklahoma_lakehouse.gold.continental_by_county ORDER BY completions DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "01f1ebcc80aa1a36b115fa7a2fe063fa",
+        "question": [
+          "How many wells does Continental Resources operate in Oklahoma?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells"
+            ]
+          }
+        ]
+      }
     ]
-   },
-   {
-    "id": "01f1ebccfa8415afaa1e11947667e1e0",
-    "question": [
-     "Which formation accounts for the most Continental Resources completions?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT formation_name FROM oklahoma_lakehouse.gold.continental_by_formation ORDER BY completions DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebccef71138f9e068b70f14c926e",
-    "question": [
-     "What share of Continental Resources completions were frac completions in the most recent year?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT ROUND(100.0 * frac_completions / completions, 1) FROM oklahoma_lakehouse.gold.continental_completions_by_year WHERE completions > 0 ORDER BY completion_year DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebcce3521c4e9a3ca0180b20a224",
-    "question": [
-     "In how many counties has Continental Resources completed wells?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_by_county"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebccd4721656b5300acbaebb5e84",
-    "question": [
-     "What is the median oil IP test rate for the Woodford formation?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT median_oil_bbl_day FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE formation_name LIKE '%WOODFORD%' LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebccc9d113b18a8a6356972d5590",
-    "question": [
-     "Which formation has the highest median oil IP test rate?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT formation_name FROM oklahoma_lakehouse.gold.ip_rates_by_formation WHERE median_oil_bbl_day IS NOT NULL ORDER BY median_oil_bbl_day DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebccbf931ef29580b4c288537507",
-    "question": [
-     "How many total completions does the top operator have since 2010?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT MAX(completions) FROM oklahoma_lakehouse.gold.top_operators_by_completions"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebccb02418988eb5534878131962",
-    "question": [
-     "Which operator has the most completions in Oklahoma since 2010?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT operator_name FROM oklahoma_lakehouse.gold.top_operators_by_completions ORDER BY completions DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebcca4fc1ed58d84c16b09985540",
-    "question": [
-     "How many wells did Continental Resources complete in its best year?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT MAX(wells_completed) FROM oklahoma_lakehouse.gold.continental_completions_by_year"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebcc95991e18b40bca2532dca906",
-    "question": [
-     "In which year did Continental Resources complete the most wells?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT completion_year FROM oklahoma_lakehouse.gold.continental_completions_by_year ORDER BY wells_completed DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebcc8aed11b0b8513fc4dacc724b",
-    "question": [
-     "Which county has the most Continental Resources completions?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT county_name FROM oklahoma_lakehouse.gold.continental_by_county ORDER BY completions DESC LIMIT 1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "01f1ebcc80aa1a36b115fa7a2fe063fa",
-    "question": [
-     "How many wells does Continental Resources operate in Oklahoma?"
-    ],
-    "answer": [
-     {
-      "format": "SQL",
-      "content": [
-       "SELECT COUNT(*) FROM oklahoma_lakehouse.gold.continental_wells"
-      ]
-     }
-    ]
-   }
-  ]
- }
+  }
 }

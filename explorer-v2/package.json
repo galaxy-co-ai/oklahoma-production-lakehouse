@@ -1,0 +1,1 @@
+{"description":"Continental Explorer v2: Railean-class mission-control UI over the Oklahoma Production Lakehouse gold tables.","name":"continental-explorer-v2","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"2.0.0"}

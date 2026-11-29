@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumpjack Keystone · Continental Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#020305; --panel:#0a0f14; --line:rgba(255,255,255,0.08); --ink:#e8eaed; --muted:rgba(171,178,184,0.62); --faint:rgba(171,178,184,0.38); --ok:#3ddc97; --warn:#ffb224; --bad:#ff5147; --signal:#ff7a29; --mono:"IBM Plex Mono",ui-monospace,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,sans-serif; overflow:hidden; -webkit-font-smoothing:antialiased; }
+  .topbar { height:48px; display:flex; align-items:center; gap:14px; padding:0 14px; background:rgba(10,15,20,0.88); border-bottom:1px solid var(--line); position:relative; z-index:10; }
+  .brand { font-weight:700; font-size:12.5px; letter-spacing:0.14em; white-space:nowrap; }
+  .brand .dot { color:var(--signal); }
+  .brand .sub { color:var(--muted); font-weight:500; letter-spacing:0.08em; }
+  .seg { display:flex; gap:2px; background:#10161d; border:1px solid var(--line); border-radius:999px; padding:2px; }
+  .seg button { border:0; background:transparent; color:var(--muted); font-size:11.5px; font-weight:600; letter-spacing:0.06em; padding:4px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .seg button.active[data-state="pumping"] { background:rgba(61,220,151,0.16); color:var(--ok); }
+  .seg button.active[data-state="idle"] { background:rgba(255,178,36,0.14); color:var(--warn); }
+  .seg button.active[data-state="down"] { background:rgba(255,81,71,0.14); color:var(--bad); }
+  .tool { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .tbtn { background:#10161d; border:1px solid var(--line); color:var(--muted); border-radius:8px; font-family:var(--mono); font-size:9.5px; letter-spacing:0.12em; padding:7px 11px; cursor:pointer; }
+  .tbtn:hover { color:var(--ink); }
+  .tbtn.on { color:var(--signal); border-color:rgba(255,122,41,0.45); }
+  .tbtn.primary { background:var(--ok); color:#04150c; font-family:inherit; font-weight:600; font-size:12px; letter-spacing:0; }
+  a.back { color:var(--muted); font-size:12px; text-decoration:none; }
+  a.back:hover { color:var(--ink); }
+  #stage { position:absolute; inset:48px 0 118px 0; }
+  #labels { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .callout { position:absolute; top:0; left:0; background:rgba(8,12,17,0.85); border:1px solid var(--line); border-radius:999px; color:var(--ink); font-size:9.5px; font-weight:500; letter-spacing:0.05em; padding:3px 8px 3px 4px; white-space:nowrap; display:flex; gap:6px; align-items:center; }
+  .callout .n { background:var(--signal); color:#140a02; font-family:var(--mono); font-weight:700; font-size:9px; border-radius:999px; padding:1.5px 5px; }
+  .callout.dim { font-family:var(--mono); color:var(--signal); border-color:rgba(255,122,41,0.4); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; height:118px; background:rgba(10,15,20,0.92); border-top:1px solid var(--line); padding:10px 14px; overflow:hidden; }
+  .sheet-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; }
+  .sheet-title { font-size:10.5px; font-weight:600; letter-spacing:0.11em; }
+  .sheet-note { font-size:10px; color:var(--faint); font-family:var(--mono); }
+  .parts { display:grid; grid-template-columns:repeat(7,1fr); gap:3px 18px; }
+  .part { font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .part .n { font-family:var(--mono); color:var(--signal); font-size:9.5px; margin-right:5px; }
+  .part b { color:var(--ink); font-weight:600; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/addons/" } }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">PUMPJACK <span class="sub">· KEYSTONE 01 · PARTS LIBRARY</span><span class="dot">.</span></div>
+  <nav class="seg" id="states">
+    <button data-state="pumping" class="active">PUMPING</button>
+    <button data-state="idle">IDLE</button>
+    <button data-state="down">DOWN</button>
+  </nav>
+  <div class="tool">
+    <button class="tbtn on" id="spec-toggle">SPEC</button>
+    <button class="tbtn" id="tour">TOUR</button>
+    <a class="back" href="/">Back to the field</a>
+  </div>
+</header>
+<div id="stage"><div id="labels"></div></div>
+<footer class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-title">PART SPEC · CONVENTIONAL CRANK-BALANCED UNIT, C-640 CLASS</span>
+    <span class="sheet-note">Representative proportions in meters. Schematic, not a fabrication drawing.</span>
+  </div>
+  <div class="parts" id="parts"></div>
+</footer>
+<script type="module" src="/keystone.js"></script>
+</body>
+</html>

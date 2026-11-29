@@ -227,6 +227,38 @@ notes) and verified in the rendered published view, not just through
 the API. The dashboard and Genie space are serialized under
 `reporting/` in this repo.
 
+### Genie upgrade and the county grain (2026-11-29)
+
+The Genie space was upgraded from examples-only to the vendor's full
+knowledge-store pattern: 12 structured SQL expressions (measures for
+completions, wells completed, frac completions and frac share; filters
+for active wells, plugged and abandoned wells, completions since
+2010, and reliable IP formations; dimensions for median oil and gas
+IP, well status, and formation), synonyms on 15 columns, entity
+matching on the low-cardinality columns users filter by, five sample
+questions, and a summary-style instruction block (lead with the
+answer, give units, round rates, never state a number that is not in
+the result). Benchmarks grew from 12 to 35 questions, adding
+paraphrases and deliberate traps; every expected answer was executed
+against the warehouse before it was filed. First full run: 32 of 35.
+
+The three failures were worth more than the passes. Two exposed a
+real semantic trap in the gold layer: `continental_by_county` is
+built from completion records, so its `wells` column counts distinct
+wells with a completion recorded in that county (1,015 statewide),
+while `continental_wells` holds every located well (1,717; Grady 513,
+not 445). Both numbers are correct answers to different questions
+that share one wording. Fixes: the table and column comments now
+state the grain plainly, Genie carries a routing rule (county well
+counts come from the well master; ranks are computed as count-greater
+plus one, never ROW_NUMBER), the two benchmark answers were corrected
+to the well-master counts, and the Explorer app's county figures were
+switched to the well master so its bars, hubs, and shares reconcile
+with the wells it actually draws. The third failure was the rank
+question: Genie's value was right (7) but its ROW_NUMBER method does
+not handle ties, which the new routing rule also covers. The Explorer
+app source is mirrored under `explorer-v2/` in this repo.
+
 ## Honest limits
 
 - **Public data is state-reported and periodic.** The well file is nightly;

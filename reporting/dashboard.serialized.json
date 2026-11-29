@@ -427,7 +427,15 @@
                   "lines": [
                     "# About this data\n",
                     "\n",
-                    "Source: Oklahoma Corporation Commission public oil and gas data files, landed in the Oklahoma Production Lakehouse (bronze, silver, and gold medallion layers in Delta Lake and Unity Catalog). Refresh: the lakehouse job runs daily at 07:00 America/Chicago and this dashboard reads the gold layer, so figures are as of the most recent successful run. Reading the numbers: completion counts are distinct completions; IP is the initial production test rate; wells whose records cannot be trusted (for example, missing or impossible coordinates) are quarantined in the silver layer and excluded from gold, see the Data quality page. Ask in plain English: the Genie space over these same gold tables answers natural-language questions: https://dbc-4c59fa7a-09d6.cloud.databricks.com/genie/rooms/01f1ebcc4c391bf0b2244db1699e942e?o=7474655134071132"
+                    "\n",
+                    "\n",
+                    "\u2022 Source: Oklahoma Corporation Commission public oil and gas data files\n",
+                    "\n",
+                    "\u2022 Stack: bronze, silver, and gold medallion layers in Delta Lake, governed by Unity Catalog\n",
+                    "\n",
+                    "\u2022 Refresh: the lakehouse job runs daily at 07:00 America/Chicago; this dashboard reads the gold layer\n",
+                    "\n",
+                    "\u2022 Scope: every Oklahoma well and completion in the public record; the Continental Resources cut is this page, statewide context is page two"
                   ],
                   "fields": []
                 }
@@ -435,10 +443,43 @@
             }
           },
           "position": {
-            "x": 1,
+            "x": 0,
             "y": 12,
-            "width": 10,
-            "height": 4
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "5ff02211",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# How to read this\n",
+                    "\n",
+                    "\n",
+                    "\n",
+                    "\u2022 Completions are distinct completion events, not formation rows\n",
+                    "\n",
+                    "\u2022 IP is the initial production test rate: oil in bbl/day, gas in MCF/day\n",
+                    "\n",
+                    "\u2022 Records that cannot be trusted (missing or impossible coordinates, duplicate rows) are quarantined in the silver layer and excluded from gold; see the Data quality page\n",
+                    "\n",
+                    "\u2022 Ask in plain English: the Genie space over these same gold tables answers natural-language questions: https://dbc-4c59fa7a-09d6.cloud.databricks.com/genie/rooms/01f1ebcc4c391bf0b2244db1699e942e?o=7474655134071132"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 12,
+            "width": 5,
+            "height": 8
           }
         }
       ],
