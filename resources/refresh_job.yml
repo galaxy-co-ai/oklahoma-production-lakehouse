@@ -32,3 +32,8 @@ resources:
             - task_key: silver_completions
           notebook_task:
             notebook_path: ${var.notebook_base_path}/04_gold_analytics
+        - task_key: ai_retrieval_qa
+          depends_on:
+            - task_key: gold_analytics
+          notebook_task:
+            notebook_path: ${var.notebook_base_path}/05_ai_retrieval_qa
