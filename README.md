@@ -155,6 +155,33 @@ Result files: [summary_stats.json](results/summary_stats.json),
 [ip_by_formation.csv](results/ip_by_formation.csv),
 [METHOD.md](results/METHOD.md).
 
+### Live Databricks run (2026-11-28)
+
+The full pipeline also ran end to end in a Databricks Free Edition
+workspace (Serverless compute, Unity Catalog `oklahoma_lakehouse`),
+driven by the scheduled job `oklahoma_lakehouse_refresh` (daily 07:00
+America/Chicago); its first manual run succeeded in 5m 52s with all
+four tasks green. Live results: bronze 457,663 wells and 203,595
+completion rows; silver 457,640 wells and 60,649 completions (99.8% of
+silver completions carry an OTC production unit number); the notebook
+05 self-check passed 12 of 12 questions. The live Continental cut:
+1,752 wells in the well master, 1,033 completions since 2010, peak
+year 2019 (119 wells, 136 completions), top county Grady, top
+formation Woodford.
+
+Two honest reconciliations against the local mirror table above.
+First, live silver holds more wells (457,640 vs. 442,524): Spark's
+three-valued logic passes rows whose coordinates are NULL through the
+bounds check, while the pandas mirror quarantined them; the live
+quarantine (23 rows) covers only rows with present-but-out-of-bounds
+coordinates plus one duplicate API. Second, the frac share can exceed
+100% in the gold layer (117% for Continental in 2025): frac counts are
+tallied per formation row while completions are counted at the
+completion grain, so multi-formation completions inflate the ratio.
+Both are documented here rather than smoothed over; the fixes
+(explicit NULL handling in the bounds check, a single counting grain
+for the frac ratio) are small and known.
+
 ## Honest limits
 
 - **Public data is state-reported and periodic.** The well file is nightly;

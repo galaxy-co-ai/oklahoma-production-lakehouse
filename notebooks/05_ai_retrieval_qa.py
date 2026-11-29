@@ -179,6 +179,7 @@ QUESTIONS = [
         "sql": (
             f"SELECT ROUND(100.0 * frac_completions / completions, 1) "
             f"FROM {C}.gold.continental_completions_by_year "
+            "WHERE completions > 0 "
             "ORDER BY completion_year DESC LIMIT 1"
         ),
         "kind": "rate",

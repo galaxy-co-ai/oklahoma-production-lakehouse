@@ -54,7 +54,7 @@ def normalize_api(col):
 
 def clean_date(col):
     """Cast to date; publisher sentinel 1900-01-01 and pre-1950 -> null."""
-    parsed = F.to_date(F.trim(col.cast("string")))
+    parsed = F.try_to_date(F.trim(col.cast("string")))
     return F.when(parsed < F.lit("1950-01-01").cast("date"), None).otherwise(parsed)
 
 
@@ -87,7 +87,7 @@ normalized = (
             F.regexp_replace(F.trim(F.col("County")), "^[0-9]+-", "")
         ),
     )
-    .withColumn("section", F.col("Section").cast("int"))
+    .withColumn("section", F.col("Section").cast("double").cast("int"))
     .withColumn("township", F.trim(F.col("Township")))
     .withColumn("range", F.trim(F.col("Range")))
     .withColumn("surface_lat", F.col("Surf_Lat_Y").cast("double"))

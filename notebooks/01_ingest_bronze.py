@@ -91,6 +91,10 @@ print(f"bronze.rbdms_wells rows: {wells_bronze.count():,}")
 
 # COMMAND ----------
 
+# MAGIC %pip install openpyxl
+
+# COMMAND ----------
+
 import pandas as pd
 
 pdf = pd.read_excel(
@@ -100,7 +104,9 @@ pdf = pd.read_excel(
     engine="openpyxl",
 )
 # Normalize only the header whitespace the publisher ships; values untouched.
-pdf.columns = [str(c).strip() for c in pdf.columns]
+pdf.columns = [
+    __import__("re").sub(r"[ ,;{}()\n\t=]", "_", str(c).strip()) for c in pdf.columns
+]
 
 completions_bronze = spark.createDataFrame(pdf)
 completions_bronze = completions_bronze.withColumn(
