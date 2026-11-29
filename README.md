@@ -257,7 +257,8 @@ switched to the well master so its bars, hubs, and shares reconcile
 with the wells it actually draws. The third failure was the rank
 question: Genie's value was right (7) but its ROW_NUMBER method does
 not handle ties, which the new routing rule also covers. The Explorer
-app source is mirrored under `explorer-v2/` in this repo.
+app source is mirrored under `explorer-v2/` in this repo. Re-run
+after the fixes: **35 of 35 (100%)**.
 
 ## Honest limits
 
