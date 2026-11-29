@@ -253,4 +253,6 @@ than from CI. The GitHub Actions workflow in `.github/workflows/validate.yml`
 validates what CI honestly can: every notebook compiles, the bundle YAML
 parses, and a wording guard keeps the project from ever claiming "extensive"
 Databricks experience. The Genie space and the AI/BI dashboard were authored
-in the workspace UI; serializing them into the bundle is punch list item 1.8.
+in the workspace UI; both are now serialized under `reporting/` (dashboard
+and Genie space as JSON, with redeploy notes), so the reporting surface is
+reproducible from this repo.

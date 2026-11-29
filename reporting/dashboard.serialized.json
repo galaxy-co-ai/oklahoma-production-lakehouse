@@ -1,0 +1,662 @@
+{
+ "datasets": [
+  {
+   "name": "c1c7d1da",
+   "displayName": "continental_completions_by_year",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.continental_completions_by_year",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "f83aa0eb",
+   "displayName": "continental_by_county",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.continental_by_county",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "18a6b1a2",
+   "displayName": "continental_by_formation",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.continental_by_formation",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2cf0ca03",
+   "displayName": "top_operators_by_completions",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.top_operators_by_completions",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "7f9f4d52",
+   "displayName": "ip_rates_by_formation",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.ip_rates_by_formation",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "4347bdb4",
+   "displayName": "continental_wells",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.continental_wells",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "name": "448b8440",
+   "displayName": "qa_evaluation",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.gold.qa_evaluation",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": [
+  {
+   "name": "bc899377",
+   "displayName": "Continental Resources",
+   "layout": [
+    {
+     "widget": {
+      "name": "continental-resources-completions-by-year",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "c1c7d1da",
+         "fields": [
+          {
+           "name": "completion_year",
+           "expression": "`completion_year`"
+          },
+          {
+           "name": "sum(completions)",
+           "expression": "SUM(`completions`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Continental Resources completions by year",
+         "fields": []
+        }
+       },
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "completion_year",
+         "scale": {
+          "type": "categorical"
+         }
+        },
+        "y": {
+         "fieldName": "sum(completions)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "continental-resources-completions-by-county-top-10",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "f83aa0eb",
+         "fields": [
+          {
+           "name": "county_name",
+           "expression": "`county_name`"
+          },
+          {
+           "name": "sum(completions)",
+           "expression": "SUM(`completions`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Continental Resources completions by county (top 10)",
+         "fields": []
+        }
+       },
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "county_name",
+         "scale": {
+          "type": "categorical",
+          "categorySize": {
+           "type": "number-of-categories",
+           "number": 10
+          },
+          "sort": {
+           "by": "y-reversed"
+          }
+         }
+        },
+        "y": {
+         "fieldName": "sum(completions)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 3,
+      "y": 6,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "continental-resources-completions-by-formation",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "18a6b1a2",
+         "fields": [
+          {
+           "name": "formation_name",
+           "expression": "`formation_name`"
+          },
+          {
+           "name": "sum(completions)",
+           "expression": "SUM(`completions`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Continental Resources completions by formation",
+         "fields": []
+        }
+       },
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "formation_name",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "y-reversed"
+          }
+         }
+        },
+        "y": {
+         "fieldName": "sum(completions)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 12,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "total-continental-resources-wells",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "4347bdb4",
+         "fields": [
+          {
+           "name": "measure(count)",
+           "expression": "MEASURE(`count`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Total Continental Resources wells",
+         "fields": []
+        }
+       },
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "measure(count)",
+         "format": {
+          "type": "number-plain",
+          "abbreviation": "none",
+          "decimalPlaces": {
+           "type": "max",
+           "places": 2
+          }
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    }
+   ],
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1"
+  },
+  {
+   "name": "ff85f73e",
+   "displayName": "Statewide context",
+   "layout": [
+    {
+     "widget": {
+      "name": "top-operators-completions-2010-top-10",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "2cf0ca03",
+         "fields": [
+          {
+           "name": "operator_name",
+           "expression": "`operator_name`"
+          },
+          {
+           "name": "sum(completions)",
+           "expression": "SUM(`completions`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Top operators by completions since 2010 (top 10)",
+         "fields": []
+        }
+       },
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "operator_name",
+         "scale": {
+          "type": "categorical",
+          "categorySize": {
+           "type": "number-of-categories",
+           "number": 10
+          },
+          "sort": {
+           "by": "y-reversed"
+          }
+         }
+        },
+        "y": {
+         "fieldName": "sum(completions)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "median-oil-ip-formation-30-ip-tests",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "7f9f4d52",
+         "fields": [
+          {
+           "name": "formation_name",
+           "expression": "`formation_name`"
+          },
+          {
+           "name": "sum(median_oil_bbl_day)",
+           "expression": "SUM(`median_oil_bbl_day`)"
+          }
+         ],
+         "filters": [
+          {
+           "expression": "IN_RANGE(`tests`, 30, NULL)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Median oil IP by formation (at least 30 IP tests)",
+         "fields": []
+        }
+       },
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "formation_name",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "y-reversed"
+          }
+         }
+        },
+        "y": {
+         "fieldName": "sum(median_oil_bbl_day)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    }
+   ],
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1"
+  },
+  {
+   "name": "99ad4f4b",
+   "displayName": "Data quality",
+   "layout": [
+    {
+     "widget": {
+      "name": "evaluation-questions-passed-12",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "448b8440",
+         "fields": [
+          {
+           "name": "measure(count)",
+           "expression": "MEASURE(`count`)"
+          }
+         ],
+         "filters": [
+          {
+           "expression": "`pass` IN (TRUE)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Evaluation questions passed (of 12)",
+         "fields": []
+        }
+       },
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "measure(count)"
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 1,
+      "y": 0,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "evaluation-questions-expected-vs-result",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "448b8440",
+         "fields": [
+          {
+           "name": "result",
+           "expression": "`result`"
+          },
+          {
+           "name": "question",
+           "expression": "`question`"
+          },
+          {
+           "name": "expected",
+           "expression": "`expected`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Evaluation questions \u2014 expected vs result (12 of 12 passed)",
+         "fields": []
+        }
+       },
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "result"
+         },
+         {
+          "fieldName": "question"
+         },
+         {
+          "fieldName": "expected"
+         }
+        ]
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 6,
+      "width": 6,
+      "height": 6
+     }
+    }
+   ],
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1"
+  }
+ ],
+ "uiSettings": {
+  "theme": {
+   "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+  },
+  "applyModeEnabled": false
+ }
+}
