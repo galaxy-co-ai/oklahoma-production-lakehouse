@@ -1,0 +1,35 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile notebooks
+        run: python scripts/compile_notebooks.py
+      - name: Check bundle files parse
+        run: |
+          python - <<'PY'
+          import pathlib
+          try:
+              import yaml
+          except ImportError:
+              raise SystemExit("pyyaml missing")
+          for p in [pathlib.Path("databricks.yml"), *sorted(pathlib.Path("resources").glob("*.yml"))]:
+              yaml.safe_load(p.read_text())
+              print("YAML OK", p)
+          PY
+      - name: Guard the honest wording
+        run: |
+          if grep -ri "extensive databricks" README.md notebooks/ ; then
+            echo "README/notebooks must never claim extensive Databricks experience."; exit 1
+          fi
+          echo "Wording guard passed."

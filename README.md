@@ -213,3 +213,19 @@ for the frac ratio) are small and known.
   evaluation discipline.
 - CI on the notebooks (lint, unit tests on the cleaning functions,
   workspace bundle deployment) instead of manual import.
+
+## Deployment as code (Asset Bundles)
+
+The workspace is described as a Databricks Asset Bundle in `databricks.yml`
+with the refresh job defined in `resources/refresh_job.yml` (same schedule,
+task graph, timeout, and failure notification as the live job
+`oklahoma_lakehouse_refresh`, Job ID 1117951411820409). The five notebooks in
+`notebooks/` are the bundle's synced sources.
+
+Honest limits on the Free Edition tier: there are no service principals, so
+`databricks bundle deploy` is run manually from a signed-in CLI session rather
+than from CI. The GitHub Actions workflow in `.github/workflows/validate.yml`
+validates what CI honestly can: every notebook compiles, the bundle YAML
+parses, and a wording guard keeps the project from ever claiming "extensive"
+Databricks experience. The Genie space and the AI/BI dashboard were authored
+in the workspace UI; serializing them into the bundle is punch list item 1.8.
