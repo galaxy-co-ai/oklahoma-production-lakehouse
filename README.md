@@ -162,25 +162,50 @@ workspace (Serverless compute, Unity Catalog `oklahoma_lakehouse`),
 driven by the scheduled job `oklahoma_lakehouse_refresh` (daily 07:00
 America/Chicago); its first manual run succeeded in 5m 52s with all
 four tasks green. Live results: bronze 457,663 wells and 203,595
-completion rows; silver 457,640 wells and 60,649 completions (99.8% of
+completion rows; silver 442,524 wells and 60,649 completions (99.8% of
 silver completions carry an OTC production unit number); the notebook
 05 self-check passed 12 of 12 questions. The live Continental cut:
-1,752 wells in the well master, 1,033 completions since 2010, peak
+1,717 wells in the well master, 1,033 completions since 2010, peak
 year 2019 (119 wells, 136 completions), top county Grady, top
 formation Woodford.
 
-Two honest reconciliations against the local mirror table above.
-First, live silver holds more wells (457,640 vs. 442,524): Spark's
-three-valued logic passes rows whose coordinates are NULL through the
-bounds check, while the pandas mirror quarantined them; the live
-quarantine (23 rows) covers only rows with present-but-out-of-bounds
-coordinates plus one duplicate API. Second, the frac share can exceed
-100% in the gold layer (117% for Continental in 2025): frac counts are
-tallied per formation row while completions are counted at the
-completion grain, so multi-formation completions inflate the ratio.
-Both are documented here rather than smoothed over; the fixes
-(explicit NULL handling in the bounds check, a single counting grain
-for the frac ratio) are small and known.
+Two defects found in the first live run were fixed on 2026-11-29, and
+the fix is recorded here rather than smoothed over. First, Spark's
+three-valued logic passed rows whose coordinates are NULL through the
+bounds check, so live silver held 15,116 wells the pandas mirror had
+quarantined; notebook 02 now routes NULL coordinates to quarantine
+with reason `coordinates_missing`, and live silver matches the mirror
+exactly (442,524 wells; quarantine 15,139 rows: 15,116 missing
+coordinates, 22 out of bounds, 1 duplicate API). Second, frac counts
+were tallied per formation row while completions were counted at the
+completion grain, which pushed the 2025 Continental frac share to
+117%; notebook 04 now counts frac completions at the same distinct
+completion grain, the 2025 share reads 100.0%, and a Delta CHECK
+constraint (`frac_completions <= completions`) guards the table.
+
+### Premium pass (2026-11-29)
+
+- **Genie space** over the six gold tables, curated with table and
+  column comments (47 of 47 columns) and the 12 reviewed queries as
+  trusted examples. Benchmark score: 50% (6 of 12) before tuning,
+  **100% (12 of 12)** after; every original failure was Genie returning
+  top-10 lists where the question asked for a single answer.
+- **AI/BI dashboard** published and certified: Continental Resources,
+  Statewide context, and Data quality pages.
+- **Lakeflow declarative pipeline** rebuilding bronze to gold into a
+  separate `lakeflow` schema, with expectations on the silver tables
+  (valid API, coordinates present and in Oklahoma bounds, completions
+  not in the future); its silver well count matches the notebooks
+  exactly (442,524).
+- **Data quality as a product**: a saved "DQ scoreboard" query over
+  the gold tables, a daily SQL alert that fires if the QA pass rate
+  drops below 100%, and Delta constraints (one CHECK, seven NOT NULL)
+  on the gold layer.
+- **Not available on Free Edition** (documented, not worked around):
+  Unity Catalog metric views (the SQL parser rejects CREATE METRIC
+  VIEW), account-level governed tags and budget policies, billing
+  system tables, Marketplace publishing, and service principals for
+  CI deployment.
 
 ## Honest limits
 

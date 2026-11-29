@@ -83,6 +83,10 @@ flagged = (
 flagged = flagged.withColumn(
     "_quarantine_reason",
     F.when(~F.col("_api_valid"), F.lit("invalid_api"))
+    .when(
+        F.col("surface_lat").isNull() | F.col("surface_lon").isNull(),
+        F.lit("coordinates_missing"),
+    )
     .when(~F.col("_coords_valid"), F.lit("coordinates_out_of_bounds"))
     .when(F.col("_rn") > 1, F.lit("duplicate_api"))
     .otherwise(F.lit(None).cast("string")),

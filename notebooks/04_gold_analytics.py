@@ -48,7 +48,7 @@ spark.sql(
         completion_year,
         COUNT(DISTINCT api) AS wells_completed,
         COUNT(DISTINCT api, completion_no) AS completions,
-        SUM(CASE WHEN has_frac THEN 1 ELSE 0 END) AS frac_completions,
+        COUNT(DISTINCT CASE WHEN has_frac THEN CONCAT_WS('-', api, CAST(completion_no AS STRING)) END) AS frac_completions,
         COUNT(otc_prod_unit_no) AS rows_with_otc_unit
     FROM {C}.silver.completions
     WHERE completion_year IS NOT NULL
@@ -75,7 +75,7 @@ spark.sql(
         COUNT(DISTINCT county_name) AS counties_active,
         MIN(completion_year) AS first_completion_year,
         MAX(completion_year) AS last_completion_year,
-        SUM(CASE WHEN has_frac THEN 1 ELSE 0 END) AS frac_completions
+        COUNT(DISTINCT CASE WHEN has_frac THEN CONCAT_WS('-', api, CAST(completion_no AS STRING)) END) AS frac_completions
     FROM {C}.silver.completions
     WHERE completion_year >= 2010
     GROUP BY operator_name
@@ -151,7 +151,7 @@ spark.sql(
         completion_year,
         COUNT(DISTINCT api) AS wells_completed,
         COUNT(DISTINCT api, completion_no) AS completions,
-        SUM(CASE WHEN has_frac THEN 1 ELSE 0 END) AS frac_completions,
+        COUNT(DISTINCT CASE WHEN has_frac THEN CONCAT_WS('-', api, CAST(completion_no AS STRING)) END) AS frac_completions,
         COUNT(DISTINCT county_name) AS counties_active
     FROM {C}.silver.completions
     WHERE operator_name LIKE 'CONTINENTAL RESOURCES%'
