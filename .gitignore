@@ -1,0 +1,19 @@
+# Source data: downloaded from the OCC, never committed (127 MB + 76 MB)
+data-samples/
+*.csv
+*.xlsx
+
+# Databricks / Spark local artifacts
+.metastore_db/
+spark-warehouse/
+derby.log
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

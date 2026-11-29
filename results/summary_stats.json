@@ -1,0 +1,167 @@
+{
+  "dataset": {
+    "wells_file_rows": 457663,
+    "completions_file_rows": 203595,
+    "total_wells_silver": 442524,
+    "total_completion_rows_silver": 60649,
+    "total_completions_distinct": 41482,
+    "distinct_operators": 1868,
+    "distinct_operators_well_master": 10325,
+    "completion_year_min": 1950,
+    "completion_year_max": 2105
+  },
+  "continental_resources": {
+    "wells_in_well_master": 1717,
+    "wells_in_completions_file": 1015,
+    "completion_rows": 1309,
+    "completions": 1068,
+    "completions_by_year_2010_present": {
+      "2010": 7,
+      "2011": 19,
+      "2012": 36,
+      "2013": 41,
+      "2014": 75,
+      "2015": 105,
+      "2016": 69,
+      "2017": 60,
+      "2018": 102,
+      "2019": 137,
+      "2020": 58,
+      "2021": 79,
+      "2022": 60,
+      "2023": 69,
+      "2024": 64,
+      "2025": 53,
+      "2026": 15
+    },
+    "top_counties_by_completions": [
+      {
+        "county": "GRADY",
+        "wells": 445,
+        "completions": 463
+      },
+      {
+        "county": "STEPHENS",
+        "wells": 149,
+        "completions": 156
+      },
+      {
+        "county": "GARVIN",
+        "wells": 114,
+        "completions": 125
+      },
+      {
+        "county": "BLAINE",
+        "wells": 95,
+        "completions": 101
+      },
+      {
+        "county": "CARTER",
+        "wells": 83,
+        "completions": 85
+      },
+      {
+        "county": "CUSTER",
+        "wells": 72,
+        "completions": 77
+      },
+      {
+        "county": "DEWEY",
+        "wells": 24,
+        "completions": 26
+      },
+      {
+        "county": "CADDO",
+        "wells": 10,
+        "completions": 11
+      },
+      {
+        "county": "LOVE",
+        "wells": 8,
+        "completions": 9
+      },
+      {
+        "county": "MURRAY",
+        "wells": 7,
+        "completions": 7
+      }
+    ],
+    "top_formations_by_completions": [
+      {
+        "formation": "WOODFORD",
+        "wells": 595,
+        "completions": 622
+      },
+      {
+        "formation": "MISSISSIPPIAN",
+        "wells": 170,
+        "completions": 172
+      },
+      {
+        "formation": "SPRINGER",
+        "wells": 146,
+        "completions": 146
+      },
+      {
+        "formation": "SYCAMORE",
+        "wells": 97,
+        "completions": 100
+      },
+      {
+        "formation": "GODDARD",
+        "wells": 21,
+        "completions": 21
+      },
+      {
+        "formation": "HUNTON",
+        "wells": 12,
+        "completions": 15
+      },
+      {
+        "formation": "BROMIDE",
+        "wells": 13,
+        "completions": 14
+      },
+      {
+        "formation": "MCLISH",
+        "wells": 11,
+        "completions": 12
+      },
+      {
+        "formation": "MISSISSIPPI LIME",
+        "wells": 11,
+        "completions": 11
+      },
+      {
+        "formation": "VIOLA",
+        "wells": 9,
+        "completions": 10
+      }
+    ],
+    "ip_test_rows": 1239,
+    "median_ip_oil_bbl_day": 168.0,
+    "median_ip_gas_mcf_day": 1576.0,
+    "median_ip_water_bbl_day": 2718.0,
+    "frac_share_of_completions": 0.943
+  },
+  "data_quality": {
+    "wells_quarantine_counts": {
+      "coordinates_out_of_bounds": 15138,
+      "duplicate_api": 1
+    },
+    "completions_quarantine_counts": {
+      "duplicate_completion_row": 142946
+    },
+    "sentinel_dates_nulled_spud_date": 5828,
+    "sentinel_dates_nulled_drilling_finished_date": 6298,
+    "sentinel_dates_nulled_completion_date": 6299,
+    "sentinel_dates_nulled_first_prod_date": 29339,
+    "sentinel_dates_nulled_first_sales_date": 22,
+    "sentinel_dates_nulled_test_date": 31424,
+    "negative_rates_nulled_oil": 0,
+    "negative_rates_nulled_gas": 0,
+    "negative_rates_nulled_water": 4,
+    "negative_rates_nulled_gor": 0,
+    "completions_rows_with_otc_unit_no": 60550
+  }
+}
