@@ -146,6 +146,27 @@
      }
     ]
    }
+  },
+  {
+   "name": "quarantine_by_reason",
+   "displayName": "wells_quarantine_by_reason",
+   "config": {
+    "version": "1.1",
+    "source": "oklahoma_lakehouse.silver.wells_quarantine",
+    "dimensions": [
+     {
+      "expr": "source.*"
+     }
+    ],
+    "measures": [
+     {
+      "name": "count",
+      "expr": "COUNT(*)",
+      "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+      "displayName": "Count"
+     }
+    ]
+   }
   }
  ],
  "pages": [
@@ -388,6 +409,30 @@
       "y": 0,
       "width": 6,
       "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "about-this-data",
+      "spec": {
+       "version": 3,
+       "widgetType": "text",
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "About this data",
+         "fields": []
+        }
+       },
+       "encodings": {},
+       "text": "**Source:** Oklahoma Corporation Commission public oil and gas data files, landed in the Oklahoma Production Lakehouse (bronze, silver, and gold medallion layers in Delta Lake and Unity Catalog). **Refresh:** the lakehouse job runs daily at 07:00 America/Chicago and this dashboard reads the gold layer, so figures are as of the most recent successful run. **Reading the numbers:** completion counts are distinct completions; IP is the initial production test rate; wells whose records cannot be trusted (for example, missing or impossible coordinates) are quarantined in the silver layer and excluded from gold, see the Data quality page. **Ask in plain English:** the Genie space over these same gold tables answers natural-language questions: https://dbc-4c59fa7a-09d6.cloud.databricks.com/genie/rooms/01f1ebcc4c391bf0b2244db1699e942e?o=7474655134071132"
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 18,
+      "width": 12,
+      "height": 4
      }
     }
    ],
@@ -644,6 +689,67 @@
      "position": {
       "x": 0,
       "y": 6,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "quarantined-wells-by-reason",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "quarantine_by_reason",
+         "fields": [
+          {
+           "name": "_quarantine_reason",
+           "expression": "`_quarantine_reason`"
+          },
+          {
+           "name": "measure(count)",
+           "expression": "MEASURE(`count`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "frame": {
+        "showTitle": true,
+        "title": {
+         "value": "Quarantined wells by reason (silver layer)",
+         "fields": []
+        }
+       },
+       "encodings": {
+        "x": {
+         "fieldName": "_quarantine_reason",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "y-reversed"
+          }
+         }
+        },
+        "y": {
+         "fieldName": "measure(count)",
+         "scale": {
+          "type": "quantitative"
+         }
+        }
+       },
+       "data": {
+        "queryName": "main_query"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 12,
       "width": 6,
       "height": 6
      }
