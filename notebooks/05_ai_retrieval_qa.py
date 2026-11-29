@@ -18,9 +18,13 @@
 # MAGIC the **ground truth** the Genie path is graded against.
 # MAGIC
 # MAGIC **Evaluation, not vibes.** `gold.qa_evaluation` stores one row per
-# MAGIC question per run: the question, the expected answer (produced by the
-# MAGIC reviewed Tier 2 SQL), the answer the system under test returned, and a
-# MAGIC pass flag. A Q&A layer that cannot show its score is a demo, not a
+# MAGIC question for the LATEST run only (a snapshot, replaced every run):
+# MAGIC the question, the expected answer (produced by the reviewed Tier 2
+# MAGIC SQL), the answer the system under test returned, and a pass flag.
+# MAGIC Every run is also appended to `gold.qa_evaluation_history`, which is
+# MAGIC the append-only record. Readers that show a score (the dashboard,
+# MAGIC the app, the DQ scoreboard) read the snapshot, so a score on screen
+# MAGIC always describes exactly one run. A Q&A layer that cannot show its score is a demo, not a
 # MAGIC system. The harness at the bottom runs the Tier 2 set against itself
 # MAGIC (sanity: 100% expected) and is structured so a Genie/API answer column
 # MAGIC can be dropped in and graded by the same comparison.
@@ -98,6 +102,20 @@ spark.sql(
     """
 )
 print(f"{C}.gold.qa_evaluation ready")
+
+spark.sql(
+    f"""
+    CREATE TABLE IF NOT EXISTS {C}.gold.qa_evaluation_history (
+        run_at TIMESTAMP,
+        question STRING,
+        expected STRING,
+        result STRING,
+        pass BOOLEAN,
+        path STRING
+    ) USING DELTA
+    """
+)
+print(f"{C}.gold.qa_evaluation_history ready")
 
 # COMMAND ----------
 
@@ -251,7 +269,12 @@ results = run_sql_path()
 results_df = spark.createDataFrame(results).withColumn(
     "run_at", F.current_timestamp()
 )
+# History is append-only; qa_evaluation itself is a latest-run snapshot, so
+# every reader (dashboard, app, DQ scoreboard) sees exactly one run.
 results_df.write.format("delta").mode("append").saveAsTable(
+    f"{C}.gold.qa_evaluation_history"
+)
+results_df.write.format("delta").mode("overwrite").saveAsTable(
     f"{C}.gold.qa_evaluation"
 )
 
