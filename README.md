@@ -207,6 +207,26 @@ constraint (`frac_completions <= completions`) guards the table.
   system tables, Marketplace publishing, and service principals for
   CI deployment.
 
+### Reporting closeout (2026-11-29)
+
+A definition-of-done audit of the reporting surface found three more
+defects, all fixed the same day and recorded here. First, notebook 05
+had never been part of the daily job, so the evaluation table only
+moved when someone ran the notebook by hand; it is now the job's
+fifth task (`ai_retrieval_qa`, after gold analytics). Second, the
+evaluation table accumulated every run, so the dashboard counter read
+24 "of 12" with two runs' answers side by side, including superseded
+figures; `gold.qa_evaluation` is now a latest-run snapshot (12 rows,
+replaced each run) and every run is preserved in the append-only
+`gold.qa_evaluation_history`. Third, the published dashboard's layout
+was a default staggered grid with dead space; it was rebuilt in the
+dashboard editor (aligned grids on all three pages, taller statewide
+charts, a completions-by-year filter starting at 2010, and an "About
+this data" text block covering sources, refresh cadence, and reading
+notes) and verified in the rendered published view, not just through
+the API. The dashboard and Genie space are serialized under
+`reporting/` in this repo.
+
 ## Honest limits
 
 - **Public data is state-reported and periodic.** The well file is nightly;
