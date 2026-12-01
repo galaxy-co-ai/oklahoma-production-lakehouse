@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in the pipeline, app, or published results is wrong
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Notebooks (pipeline logic)
+        - Asset Bundle or CI
+        - Explorer app
+        - Dashboard or Genie space
+        - Results or local mirror
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the run report excerpt or error text if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers involved, if any
+      description: If a published figure looks wrong, name the figure and where it appears (README, results/, dashboard).

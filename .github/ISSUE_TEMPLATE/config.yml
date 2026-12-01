@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: OCC Oil & Gas Data Files
+    url: https://oklahoma.gov/occ/divisions/oil-gas/oil-gas-data.html
+    about: The public source data this project is built on
+  - name: Databricks Free Edition
+    url: https://www.databricks.com/product/free-edition
+    about: Create the free workspace the setup checklist uses
